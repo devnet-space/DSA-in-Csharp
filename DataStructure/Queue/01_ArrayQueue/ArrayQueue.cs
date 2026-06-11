@@ -27,7 +27,7 @@ public class ArrayQueue<T>
     {
         if (IsFull())
             throw new InvalidOperationException("Queue is full");
-
+        // if the queue is empty, set the front to 0 to read first element from the front of the queue
         if (IsEmpty())
             _front = 0;
 
