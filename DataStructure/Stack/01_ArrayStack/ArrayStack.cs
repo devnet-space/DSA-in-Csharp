@@ -9,6 +9,10 @@ public class ArrayStack<T>
 {
     private int _top;
     private readonly T[] _stackArray;
+
+    /// <summary>
+    /// Time Complexity: O(1)
+    /// </summary>
     public int Count => _top + 1;
     public ArrayStack(int size)
     {
@@ -18,16 +22,25 @@ public class ArrayStack<T>
         _top = -1;
     }
 
+    /// <summary>
+    /// Time Complexity: O(1)
+    /// </summary>
     public bool IsEmpty()
     {
         return _top == -1;
     }
 
+    /// <summary>
+    /// Time Complexity: O(1)
+    /// </summary>
     public bool IsFull()
     {
         return _top == _stackArray.Length - 1;
     }
 
+    /// <summary>
+    /// Time Complexity: O(1)
+    /// </summary>
     public void Push(T item)
     {
         if (IsFull())
@@ -37,6 +50,9 @@ public class ArrayStack<T>
         _stackArray[++_top] = item;
     }
 
+    /// <summary>
+    /// Time Complexity: O(1)
+    /// </summary>
     public T Pop()
     {
         if (IsEmpty())
@@ -51,6 +67,9 @@ public class ArrayStack<T>
         return item;
     }
 
+    /// <summary>
+    /// Time Complexity: O(1)
+    /// </summary>
     public T Peek()
     {
         if (IsEmpty())
@@ -60,6 +79,9 @@ public class ArrayStack<T>
         return _stackArray[_top];
     }
 
+    /// <summary>
+    /// Time Complexity: O(n) as array will be iterated to clear the references
+    /// </summary>
     public void Clear()
     {
         Array.Clear(_stackArray);

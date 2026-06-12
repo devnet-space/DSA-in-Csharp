@@ -9,8 +9,6 @@ public class ArrayQueue<T>
     private int _rear;
     private readonly T[] _queueArray;
 
-    public int Count => IsEmpty() ? 0 : _rear - _front + 1;
-
     public ArrayQueue(int size)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(size);
@@ -19,10 +17,24 @@ public class ArrayQueue<T>
         _rear = -1;
     }
 
+    /// <summary>
+    /// Time Complexity: O(1)
+    /// </summary>
+    public int Count => IsEmpty() ? 0 : _rear - _front + 1;
+
+    /// <summary>
+    /// Time Complexity: O(1)
+    /// </summary>
     public bool IsEmpty() => _front == -1;
 
+    /// <summary>
+    /// Time Complexity: O(1)
+    /// </summary>
     public bool IsFull() => _rear == _queueArray.Length - 1;
 
+    /// <summary>
+    /// Time Complexity: O(1)
+    /// </summary>
     public void Enqueue(T item)
     {
         if (IsFull())
@@ -35,6 +47,9 @@ public class ArrayQueue<T>
         _queueArray[_rear] = item;
     }
 
+    /// <summary>
+    /// Time Complexity: O(1)
+    /// </summary>
     public T Dequeue()
     {
         if (IsEmpty()) throw new InvalidOperationException("Queue is empty.");
@@ -54,12 +69,18 @@ public class ArrayQueue<T>
         return item;
     }
 
+    /// <summary>
+    /// Time Complexity: O(1)
+    /// </summary>
     public T Peek()
     {
         if (IsEmpty()) throw new InvalidOperationException("Queue is empty.");
         return _queueArray[_front];
     }
 
+    /// <summary>
+    /// Time Complexity: O(n) as array will be iterated to clear the references
+    /// </summary>
     public void Clear()
     {
         Array.Clear(_queueArray);
